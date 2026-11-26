@@ -312,7 +312,7 @@ TOOLS = [
     ),
     Tool(
         "stitch", "Frame stitcher", "Spritesheets",
-        "Combines frames of the same size, in file-name order, into one sheet saved as tilesheet.png. "
+        "Combines frames of the same size, in selection order, into one sheet saved as tilesheet.png. "
         "A grid fills left to right, then top to bottom.",
         "files", [
             Option("stitch_direction", "Layout", "choice",

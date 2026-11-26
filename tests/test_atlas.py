@@ -51,20 +51,22 @@ class ResizeTests(TempDirTestCase):
 class StitchTests(TempDirTestCase):
 
     def make_frames(self):
-        # Created out of order to check that stitching sorts by name
+        # Deliberately different from filename order to check selection order.
         return [self.make_image(f"f{i}.png", color=COLORS[i]) for i in (2, 0, 1)]
 
-    def test_horizontal_in_name_order(self):
+    def test_horizontal_in_selection_order(self):
         out = atlas.stitch(self.make_frames(), "right", log=quiet)
         with Image.open(out) as img:
             self.assertEqual(img.size, (48, 16))
-            self.assertEqual([img.getpixel((x, 0)) for x in (0, 16, 32)], COLORS[:3])
+            self.assertEqual([img.getpixel((x, 0)) for x in (0, 16, 32)],
+                             [COLORS[2], COLORS[0], COLORS[1]])
 
     def test_vertical(self):
         out = atlas.stitch(self.make_frames(), "down", log=quiet)
         with Image.open(out) as img:
             self.assertEqual(img.size, (16, 48))
-            self.assertEqual(img.getpixel((0, 32)), COLORS[2])
+            self.assertEqual(img.getpixel((0, 0)), COLORS[2])
+            self.assertEqual(img.getpixel((0, 32)), COLORS[1])
 
     def test_does_not_overwrite_previous_tilesheet(self):
         frames = self.make_frames()

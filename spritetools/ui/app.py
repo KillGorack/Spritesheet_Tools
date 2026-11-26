@@ -567,7 +567,7 @@ class App(ctk.CTk):
             self.dialog_open = False
             if not paths:
                 return
-            self.tool_inputs(tool)[slot_key] = sorted(paths)
+            self.tool_inputs(tool)[slot_key] = paths if tool.key == "stitch" else sorted(paths)
             self.config_data.last_dir = paths[0] if mode == "folder" else os.path.dirname(paths[0])
             if self.tool is not tool:
                 self.save_config()

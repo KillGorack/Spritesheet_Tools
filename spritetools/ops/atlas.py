@@ -67,7 +67,7 @@ def grid_columns(count, columns=0):
 
 
 def stitch(paths, layout, columns=0, fix_halos=False, log=print):
-    """Combine same-sized frames (sorted by name) into one sheet.
+    """Combine same-sized frames in the given order into one sheet.
 
     layout is "right" (one row), "down" (one column) or "grid" (columns wide, left to
     right then top to bottom; 0 columns means roughly square). Unused grid cells stay
@@ -76,7 +76,6 @@ def stitch(paths, layout, columns=0, fix_halos=False, log=print):
     """
     if layout not in ("right", "down", "grid"):
         raise ValueError("layout must be 'right', 'down' or 'grid'")
-    paths = sorted(paths)
     images = []
     for p in paths:
         with Image.open(p) as img:

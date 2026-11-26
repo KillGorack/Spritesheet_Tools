@@ -98,7 +98,7 @@ The button on the right of the toolbar switches between dark and light themes.
 - **Frame stitcher** — All input images must be **exactly the same size**.  
   The tool does not attempt to normalize or resize mismatched frames.
 
-- **Frame order** — The frame tools (APNG maker, Frame stitcher) use the frames in file-name order. Name them `frame_000.png`, `frame_001.png`, ... so they sort correctly.
+- **Frame order** — The APNG maker uses frames in file-name order, so name them `frame_000.png`, `frame_001.png`, ... . The Frame stitcher uses the order in which you select the files.
 
 - **Edge halos** — Fully transparent pixels usually store black. You can't see them, but when an engine filters, scales, rotates or mipmaps a texture it blends them into the visible edge, which leaves a dark outline. Fixing halos ("alpha bleeding") gives those pixels the color of the nearest visible ones. Nothing visible changes. Godot's texture import has a *Fix Alpha Border* option that does the same, on by default.
 

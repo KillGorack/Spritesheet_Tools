@@ -41,7 +41,7 @@ class TilesetView(ctk.CTkFrame):
 
     def apply_theme(self, t):
         self.colors = t
-        self.configure(fg_color=t["surface"])
+        self.configure(fg_color=t["surface"], border_width=1, border_color=t["panel_border"])
         self.result_canvas.configure(bg=t["surface"])
         self.border_caption.configure(text_color=t["muted"])
         self.result_caption.configure(text_color=t["muted"])

@@ -208,9 +208,10 @@ class App(ctk.CTk):
         ctk.set_appearance_mode(self.theme_name)
         self.configure(fg_color=t["window"])
         for frame in (self.toolbar, self.panel, self.container):
-            frame.configure(fg_color=t["surface"])
+            frame.configure(fg_color=t["surface"], border_width=1, border_color=t["panel_border"])
         self.title_label.configure(text_color=t["text"])
         self.log_box.configure(fg_color=t["surface"], text_color=t["text"],
+                               border_width=1, border_color=t["panel_border"],
                                scrollbar_button_color=t["scrollbar"],
                                scrollbar_button_hover_color=t["scrollbar_hover"])
         self.search.configure(fg_color=t["list_hover"], text_color=t["text"],

@@ -57,7 +57,7 @@ class RecolorView(ctk.CTkFrame):
 
     def apply_theme(self, t):
         self.colors = t
-        self.configure(fg_color=t["surface"])
+        self.configure(fg_color=t["surface"], border_width=1, border_color=t["panel_border"])
         for canvas in (self.before_canvas, self.after_canvas, self.strip):
             canvas.configure(bg=t["surface"])
         for label in (self.before_caption, self.after_caption, self.strip_caption):

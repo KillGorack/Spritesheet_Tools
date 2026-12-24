@@ -51,7 +51,7 @@ class Player(ctk.CTkFrame):
     def apply_theme(self, t):
         self.colors = t
         self.backdrops = {}
-        self.configure(fg_color=t["surface"])
+        self.configure(fg_color=t["surface"], border_width=1, border_color=t["panel_border"])
         self.canvas.configure(bg=t["surface"])
         style = dict(fg_color=t["button"], hover_color=t["button_hover"], text_color=t["text"])
         for btn in (self.play_btn, self.prev_btn, self.next_btn):

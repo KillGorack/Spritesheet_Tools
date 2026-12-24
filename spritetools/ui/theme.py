@@ -12,6 +12,7 @@ THEMES = {
     "dark": {
         "window": "#262626",
         "surface": "#171717",
+        "panel_border": "#333333",  # 1px stroke around every panel and text area
         "text": "#b1b1b1",
         "muted": "#8f8f8f",
         "error": "#f87171",
@@ -24,6 +25,7 @@ THEMES = {
     "light": {
         "window": "#bdb5a3",
         "surface": "#ded6c3",
+        "panel_border": "#a69d89",
         "text": "#332d24",
         "muted": "#6b6252",
         "error": "#a33a2a",
